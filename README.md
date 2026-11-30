@@ -2,23 +2,26 @@
 画像生成AIであるStable Diffusionを簡単に使えるようにしたアプリ。
 
 # 特徴
-- Gradioを使ったWebUI(Windowsのみ自動でブラウザを開く)
-- ワンクリックで実行
-- txt2imgとimg2img
-- 日本語プロンプト対応
-- 推論ステップ数の指定
-- diffusersを使用
-- デバイスを自動選択(CPU、Nvidia GPU)
-- Stable Diffusion 1.5を自動ダウンロード
-- DPMSolverMultistepScheduler使用
-- モデル変更(詳細は[モデルを探そう](https://github.com/yutajp2026/sd-diffusers#モデルを探そう上級者向け))
+- Web UI
+  - Gradioを使ったWebUI(Windowsのみ自動でブラウザを開く)
+  - ワンクリックで実行
+- 生成
+  - diffusersを使用
+  - txt2imgとimg2img
+  - 日本語プロンプト対応
+  - 推論ステップ数の指定
+  - デバイスを自動選択(CPU、Nvidia GPU)
+  - DPMSolverMultistepScheduler使用
+- モデル
+  - Stable Diffusion 1.5を自動ダウンロード
+  - モデル変更(詳細は[モデルを探そう](https://github.com/yutajp2026/sd-diffusers#モデルを探そう上級者向け))
 
 # インストール
 ## Windows
 [**Releases**](https://github.com/yutajp2026/sd-diffusers-jp/releases)にインストーラを公開
+> [!CAUTION]
+> アンインストール時、モデルなどは削除されません。手動で削除してください。
 
-- ℹ️アップデートも最新版インストーラをダウンロードして開くことで行えます。
-- ⚠️アンインストール時、ディレクトリ自体は完全には削除されないので、手動で削除してください。
 ## Linux
 1. 下記のコマンドでPythonとgitをインストール
 ```bash
