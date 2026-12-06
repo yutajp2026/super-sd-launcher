@@ -2,7 +2,7 @@ from diffusers import StableDiffusionImg2ImgPipeline, DPMSolverMultistepSchedule
 from translate import Translator
 from PIL import Image
 import gradio as gr
-def img2img(image: str, prompt: str, steps: int, model_file: str, device: str):
+def img2img(image: str, prompt: str, steps: int, model_file: str, device):
     pipe2 = StableDiffusionImg2ImgPipeline.from_single_file(model_file).to(device)
     pipe2.scheduler = DPMSolverMultistepScheduler.from_config(
         pipe2.scheduler.config, timestep_spacing="trailing", use_karras_sigmas=True
