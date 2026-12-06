@@ -28,13 +28,15 @@ else:
 
 with gr.Blocks() as demo:
     gr.Markdown("# Stable Diffusion 日本語プロンプト対応版")
+    model_file_state = gr.State(model_file)
+    device_state = gr.State(device)
     with gr.Tab("txt2img"):
         gr.Markdown("Txt2Imgタブでは、テキストから画像を生成できます。")
         prompt_input = gr.Textbox(label="プロンプト")
         steps_input = gr.Number(label="推論ステップ数", value=10, precision=0)
         txt2img_btn = gr.Button("生成")
         image_output = gr.Image()
-        txt2img_btn.click(fn=txt2img.txt2img, inputs=[prompt_input, steps_input, model_file, device], outputs=image_output)
+        txt2img_btn.click(fn=txt2img.txt2img, inputs=[prompt_input, steps_input, model_file_state, device_state], outputs=image_output)
     with gr.Tab("img2img"):
         gr.Markdown("Img2Imgタブでは、画像をプロンプトに基づいて編集できます。")
         image_input = gr.Image(label="入力画像", type="filepath")
@@ -42,7 +44,7 @@ with gr.Blocks() as demo:
         steps_input = gr.Number(label="推論ステップ数(実際のステップ数は入力値の8割になります)", value=10, precision=0)
         img2img_btn = gr.Button("生成")
         image_output = gr.Image()
-        img2img_btn.click(fn=img2img.img2img, inputs=[image_input, prompt_input, steps_input, model_file, device], outputs=image_output)
+        img2img_btn.click(fn=img2img.img2img, inputs=[image_input, prompt_input, steps_input, model_file_state, device_state], outputs=image_output)
     with gr.Tab("メニュー"):
         gr.Markdown("## サーバー")
         def quit():
