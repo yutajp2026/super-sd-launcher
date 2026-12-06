@@ -57,7 +57,7 @@ with gr.Blocks() as demo:
         gr.Markdown("下記モデルパスは、他のソフトでモデルを使うときのストレージの節約に役に立ちます。デフォルトは " + os.path.join(os.getcwd(), sd_file))
         model_input = gr.Textbox(label="モデルのパス(クオーテーションやダブルクオーテーション不要)", value=model_file)
         change_model_btn = gr.Button("モデル変更")
-        change_model_btn.click(fn=model_manager.change_model, inputs=[model_input], outputs=[])
+        change_model_btn.click(fn=model_manager.change_model, inputs=[model_input, sd_file], outputs=[])
         gr.Markdown("## 製品について")
         gr.Markdown("https://github.com/yutajp2026/sd-diffusers-jp")
         version = os.getenv("VERSION")

@@ -7,9 +7,8 @@ def download(sd_file):
     torch.hub.download_url_to_file(url, sd_file, hash_prefix=None, progress=True)
     print("モデルのダウンロードが完了しました。")
 
-def change_model(model_path: str):
+def change_model(model_path: str, sd_file: str):
     global model_file
-    global sd_file
     model_file = model_path
     if model_path == sd_file:
         gr.Info("デフォルトのモデルが選択されました。")
