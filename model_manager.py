@@ -9,6 +9,7 @@ def download(sd_file):
 
 def change_model(model_path: str):
     global model_file
+    global sd_file
     model_file = model_path
     if model_path == sd_file:
         gr.Info("デフォルトのモデルが選択されました。")
