@@ -3,6 +3,6 @@ transformers
 translate
 gradio
 
---extra-index-url https://download.pytorch.org/whl/cu126
+--extra-index-url https://download.pytorch.org/whl/cu132
 torch
 torchvision
