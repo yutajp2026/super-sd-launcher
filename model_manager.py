@@ -1,4 +1,5 @@
 import torch
+import os
 import gradio as gr
 
 def download(sd_file):
