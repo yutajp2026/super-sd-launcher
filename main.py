@@ -30,6 +30,7 @@ with gr.Blocks() as demo:
     gr.Markdown("# Stable Diffusion 日本語プロンプト対応版")
     model_file_state = gr.State(model_file)
     device_state = gr.State(device)
+    sd_file_state = gr.State(sd_file)
     with gr.Tab("txt2img"):
         gr.Markdown("Txt2Imgタブでは、テキストから画像を生成できます。")
         prompt_input = gr.Textbox(label="プロンプト")
@@ -57,7 +58,7 @@ with gr.Blocks() as demo:
         gr.Markdown("下記モデルパスは、他のソフトでモデルを使うときのストレージの節約に役に立ちます。デフォルトは " + os.path.join(os.getcwd(), sd_file))
         model_input = gr.Textbox(label="モデルのパス(クオーテーションやダブルクオーテーション不要)", value=model_file)
         change_model_btn = gr.Button("モデル変更")
-        change_model_btn.click(fn=model_manager.change_model, inputs=[model_input, sd_file], outputs=[])
+        change_model_btn.click(fn=model_manager.change_model, inputs=[model_input, sd_file_state], outputs=[])
         gr.Markdown("## 製品について")
         gr.Markdown("https://github.com/yutajp2026/sd-diffusers-jp")
         version = os.getenv("VERSION")
