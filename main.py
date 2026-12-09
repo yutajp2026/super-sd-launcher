@@ -27,7 +27,7 @@ else:
     device = 'cpu'
 
 with gr.Blocks() as demo:
-    gr.Markdown("# Stable Diffusion 日本語プロンプト対応版")
+    gr.Markdown("# Super SD Launcher")
     model_file_state = gr.State(model_file)
     device_state = gr.State(device)
     sd_file_state = gr.State(sd_file)
