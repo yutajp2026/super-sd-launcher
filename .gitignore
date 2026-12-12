@@ -1,4 +1,5 @@
-/*.safetensors
+*.safetensors
+/__pycache__
 /venv
 /*.exe
 /model_settings.txt

@@ -4,19 +4,24 @@ import os
 import webbrowser
 import platform
 import time
+from pathlib import Path
 import txt2img
 import img2img
 import model_manager
 
-sd_file = os.path.join(os.getcwd(), 'v1-5-pruned-emaonly.safetensors')
+sd_file = str(Path.cwd() / 'models' / 'Stable-Diffusion' / 'v1-5-pruned-emaonly.safetensors')
+old_sd_file = str(Path.cwd() / 'v1-5-pruned-emaonly.safetensors')
 
-if not os.path.exists(sd_file):
-    model_manager.download(sd_file)
+if os.path.exists(old_sd_file):
+    os.rename(old_sd_file, sd_file)
+    print("古いモデルファイルを新しい場所に移動しました。")
 
 if os.path.exists('model_settings.txt'):
     with open('model_settings.txt', 'r') as f:
         model_file = f.read().strip()
 else:
+    if not os.path.exists(sd_file):
+        model_manager.download(sd_file)
     model_file = sd_file
 
 if torch.cuda.is_available():
@@ -55,7 +60,7 @@ with gr.Blocks() as demo:
         quit_btn = gr.Button("終了")
         quit_btn.click(fn=quit, inputs=[], outputs=[])
         gr.Markdown("## モデル設定")
-        gr.Markdown("下記モデルパスは、他のソフトでモデルを使うときのストレージの節約に役に立ちます。デフォルトは " + os.path.join(os.getcwd(), sd_file))
+        gr.Markdown("下記モデルパスは、他のソフトでモデルを使うときのストレージの節約に役に立ちます。デフォルトは " + sd_file)
         model_input = gr.Textbox(label="モデルのパス(クオーテーションやダブルクオーテーション不要)", value=model_file)
         change_model_btn = gr.Button("モデル変更")
         change_model_btn.click(fn=model_manager.change_model, inputs=[model_input, sd_file_state], outputs=[])
