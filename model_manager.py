@@ -2,7 +2,7 @@ import torch
 import os
 import gradio as gr
 
-def download(sd_file):
+def download(sd_file: str):
     print("モデルをダウンロードしています...")
     url = 'https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.safetensors'
     torch.hub.download_url_to_file(url, sd_file, hash_prefix=None, progress=True)
