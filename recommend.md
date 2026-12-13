@@ -71,7 +71,7 @@ set PYTHON="C:\Users\%username%\AppData\Local\Programs\Python\Python310\python.e
 
 nvidia-smi
 if not %errorlevel% == 0 (
-    set COMMANDLINE_ARGS="--use-cpu all --precision full --no-half --skip-torch-cuda-test"
+    set "COMMANDLINE_ARGS=--use-cpu all --precision full --no-half --skip-torch-cuda-test"
 )
 
 set STABLE_DIFFUSION_REPO=https://github.com/w-e-w/stablediffusion.git
