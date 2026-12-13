@@ -31,6 +31,9 @@ else:
     print("GPUが利用できません。CPUを使用します。")
     device = 'cpu'
 
+torch.set_num_threads(torch.get_num_threads())
+torch.set_num_interop_threads(torch.get_num_threads())
+
 with gr.Blocks() as demo:
     gr.Markdown("# Super SD Launcher")
     model_file_state = gr.State(model_file)
@@ -40,17 +43,25 @@ with gr.Blocks() as demo:
         gr.Markdown("Txt2Imgタブでは、テキストから画像を生成できます。")
         prompt_input = gr.Textbox(label="プロンプト")
         steps_input = gr.Number(label="推論ステップ数", value=10, precision=0)
+        height_input = gr.Number(label="画像の高さ", value=512, precision=0)
+        width_input = gr.Number(label="画像の幅", value=512, precision=0)
+        guidance_scale_input = gr.Number(label="ガイダンススケール", value=7.5, precision=1)
+        num_images_input = gr.Number(label="生成する画像の枚数", value=1, precision=0)
+        negative_prompt_input = gr.Textbox(label="ネガティブプロンプト(任意)", value="")
         txt2img_btn = gr.Button("生成")
         image_output = gr.Image()
-        txt2img_btn.click(fn=txt2img.txt2img, inputs=[prompt_input, steps_input, model_file_state, device_state], outputs=image_output)
+        txt2img_btn.click(fn=txt2img.txt2img, inputs=[prompt_input, steps_input, height_input, width_input, guidance_scale_input, num_images_input, negative_prompt_input, model_file_state, device_state], outputs=image_output)
     with gr.Tab("img2img"):
         gr.Markdown("Img2Imgタブでは、画像をプロンプトに基づいて編集できます。")
         image_input = gr.Image(label="入力画像", type="filepath")
         prompt_input = gr.Textbox(label="プロンプト")
         steps_input = gr.Number(label="推論ステップ数(実際のステップ数は入力値の8割になります)", value=10, precision=0)
+        guidance_scale_input = gr.Number(label="ガイダンススケール", value=7.5, precision=1)
+        num_images_input = gr.Number(label="生成する画像の枚数", value=1, precision=0)
+        negative_prompt_input = gr.Textbox(label="ネガティブプロンプト(任意)", value="")
         img2img_btn = gr.Button("生成")
         image_output = gr.Image()
-        img2img_btn.click(fn=img2img.img2img, inputs=[image_input, prompt_input, steps_input, model_file_state, device_state], outputs=image_output)
+        img2img_btn.click(fn=img2img.img2img, inputs=[image_input, prompt_input, steps_input, guidance_scale_input, num_images_input, negative_prompt_input, model_file_state, device_state], outputs=image_output)
     with gr.Tab("メニュー"):
         gr.Markdown("## サーバー")
         def quit():
