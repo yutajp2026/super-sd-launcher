@@ -12,7 +12,7 @@
 ## [ComfyUI](https://comfy.org/download)(Windows/Linux/Mac) 
 アプリ版ですが、ワークフローなどの知識が必要です。
 ### モデル流用
-Models内のdiffusion_modelsに移動またはコピー
+モデルフォルダーを変更(本ソフトv1.1~)
 # ワンクリックインストール
 ## [SwarmUI](https://swarmui.net/)(Windows/Linux/Mac/Web)
 ワンクリックインストールなうえWindowsはデスクトップから起動できるので使いやすいです。
@@ -33,7 +33,7 @@ sudo pacman -S yay
 yay -S python312
 ```
 ### モデル流用
-Models内のStable-Diffusionに移動またはコピー
+モデルフォルダーを変更(本ソフトv1.1~)
 ## [SD.Next](https://vladmandic.github.io/sdnext-docs/)(Windows/Linux)
 Windowsのみランチャー版があります。
 ### インストール時の注意点
@@ -124,7 +124,7 @@ export TMPDIR=~/sdwebui_cache
 ```
 5. `webui.sh`(起動ファイル)を実行
 ### モデル流用
-Models内のStable-Diffusionに移動またはコピー(ただし本ソフトと同じモデルが自動ダウンロードされます)
+上記COMMANDLINE_ARGSに`--models-dir [本ソフトのmodelsディレクトリのパス]`を追加(本ソフトv1.1~)
 ## [FastSDCPU](https://github.com/rupeshs/fastsdcpu)(Windows/Linux/Mac/Android/Web)
 CPUだけで速く画像を生成でき、起動方法がさまざまです。おすすめはWindowsはGUI、LinuxはWebUIです。
 ### インストール・起動時の注意点
