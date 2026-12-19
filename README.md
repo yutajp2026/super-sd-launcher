@@ -54,7 +54,7 @@ sudo zypper install python3 python3-pip python3-venv git
 本ソフトは、様々なモデルに対応しており、safetensorsやckptを好きな場所にダウンロードして、モデル設定でファイルパスを入力するとモデルを変更できます。ただし、**チェックポイントのみ**対応しています。
 
 以下リンクにはたくさんのDiffusion(拡散)モデルが載っています。
-- https://civitai.com/models
+- https://civitai.com/models?sort=Highest+Rated&types=Checkpoint&baseModels=SD+1.4&baseModels=SD+1.5
 - https://huggingface.co/models?pipeline_tag=text-to-image&library=safetensors&sort=trending
 
 ### おすすめソフト
