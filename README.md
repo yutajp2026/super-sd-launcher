@@ -9,7 +9,6 @@
   - diffusersを使用
   - txt2imgとimg2img
   - 日本語プロンプト対応
-  - 推論ステップ数の指定
   - デバイスを自動選択(CPU、Nvidia GPU)
   - DPMSolverMultistepScheduler使用
 - モデル
