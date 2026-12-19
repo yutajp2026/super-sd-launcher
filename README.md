@@ -14,11 +14,11 @@
   - DPMSolverMultistepScheduler使用
 - モデル
   - Stable Diffusion 1.5を自動ダウンロード
-  - モデル変更(詳細は[モデルを探そう](https://github.com/yutajp2026/sd-diffusers#モデルを探そう上級者向け))
+  - モデル変更(詳細は[モデルを探そう](https://github.com/yutajp2026/super-sd-launcher#モデルを探そう))
 
 # インストール
 ## Windows
-[**Releases**](https://github.com/yutajp2026/sd-diffusers-jp/releases)にインストーラを公開
+[**Releases**](https://github.com/yutajp2026/super-sd-launcher/releases)にインストーラを公開
 > [!CAUTION]
 > アンインストール時、モデルなどは削除されません。手動で削除してください。
 
@@ -50,8 +50,8 @@ sudo zypper install python3 python3-pip python3-venv git
 本プロジェクトは、必要に応じて自由に改変・利用できます。ただし、悪用は厳禁です。
 
 # Stable Diffusionに興味を持った方へ
-### モデルを探そう(上級者向け)
-本ソフトは、様々なモデルに対応しており、safetensorsやckptを好きな場所にダウンロードして、モデル設定でファイルパスを入力するとモデルを変更できます。ただし、**チェックポイントのみ**対応しています。
+### モデルを探そう
+本ソフトは、様々なモデルに対応しており、safetensorsやckptを好きな場所にダウンロードして、モデル設定でファイルパスを入力するとモデルを変更できます。ただし、**SD1.x系チェックポイントのみ**対応しています。
 
 以下リンクにはたくさんのDiffusion(拡散)モデルが載っています。
 - https://civitai.com/models?sort=Highest+Rated&types=Checkpoint&baseModels=SD+1.4&baseModels=SD+1.5
