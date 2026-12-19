@@ -12,7 +12,7 @@
   - デバイスを自動選択(CPU、Nvidia GPU)
   - DPMSolverMultistepScheduler使用
 - モデル
-  - Stable Diffusion 1.5を自動ダウンロード
+  - Stable Diffusion 1.5を自動ダウンロード(v1.1より、sdwebui.exe/shと同じディレクトリに`model_settings.txt`を作成すると阻止できるようにしました。)
   - モデル変更(詳細は[モデルを探そう](https://github.com/yutajp2026/super-sd-launcher#モデルを探そう))
 
 # インストール
