@@ -50,11 +50,11 @@ sudo zypper install python3 python3-pip python3-venv git
 
 # Stable Diffusionに興味を持った方へ
 ### モデルを探そう
-本ソフトは、様々なモデルに対応しており、safetensorsやckptを好きな場所にダウンロードして、モデル設定でファイルパスを入力するとモデルを変更できます。ただし、**SD1.x系チェックポイントのみ**対応しています。
+本ソフトは、様々なモデルに対応しており、safetensorsやckptを好きな場所にダウンロードして、モデル設定でファイルパスを入力するとモデルを変更できます。ただし、**SD1.xまたは2.x系チェックポイントのみ**対応しています。
 
 以下リンクにはたくさんのDiffusion(拡散)モデルが載っています。
-- https://civitai.com/models?sort=Highest+Rated&types=Checkpoint&baseModels=SD+1.4&baseModels=SD+1.5
-- https://huggingface.co/models?pipeline_tag=text-to-image&library=safetensors&sort=trending
+- https://civitai.com/models?sort=Highest+Rated&types=Checkpoint&baseModels=SD+1.4&baseModels=SD+1.5&baseModels=SD+1.5+LCM&baseModels=SD+1.5+Hyper&baseModels=SD+2.0&baseModels=SD+2.1
+- https://huggingface.co/models?pipeline_tag=text-to-image&library=safetensors,diffusers&sort=trending&search=stable-diffusion
 
 ### おすすめソフト
 [recommend.md](https://github.com/yutajp2026/sd-diffusers-jp/blob/main/recommend.md)に記載したアプリには、様々な機能が備わっています。本ソフトでダウンロードしたモデルを使う方法なども載せてあります。
