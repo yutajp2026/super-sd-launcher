@@ -7,8 +7,9 @@
 ## [InvokeAI](https://invoke.ai/start-here/installation/)(Windows/Linux/Mac)
 最も使いやすく、本ソフトとのモデルの共有もしやすいです。
 ### モデル流用
-1. モデルの検索欄にモデルパスを入力。
-2. `元位置でインストール`にチェックをつけてインストール。
+1. モデルの検索欄に本ソフトへのmodelsディレクトリへのパスを入力
+2. スキャン
+3. `Install in place`にチェックをつけてインストール
 ## [ComfyUI](https://comfy.org/download)(Windows/Linux/Mac) 
 アプリ版ですが、ワークフローなどの知識が必要です。
 ### モデル流用
