@@ -1,7 +1,7 @@
 # おすすめソフト
 これらのアプリには様々な機能が備わっており、本ソフトで使用したモデルを流用できるものもあります。右上のOutline(三本線)から全体を確認できます。
 > [!IMPORTANT]
-> Windowsは検証完了、LinuxはWSLで検証、Macは未検証、Androidは検証中
+> Windowsは検証完了、LinuxはWSLで検証、Macは未検証、Androidは検証中、Webは未検証
 
 # アプリあり
 ## [InvokeAI](https://invoke.ai/start-here/installation/)(Windows/Linux/Mac)
