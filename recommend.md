@@ -128,7 +128,7 @@ export TMPDIR=~/sdwebui_cache
 5. `webui.sh`(起動ファイル)を実行
 ### モデル流用
 `COMMANDLINE_ARGS`に`--models-dir '[本ソフトのmodelsディレクトリのパス]'`を追加(本ソフトv1.1~)  
-⚠️ただし上記スクリプトではNvidia GPUが使えるか使えないかで追加する場所が違うので注意(使える場合は`COMMANDLINE_ARGS=`に、使えない場合は`COMMANDLINE_ARGS=--use-cpu all --precision full --no-half --skip-torch-cuda-test`に追加)
+⚠️ただし上記webui-user.bat/shではNvidia GPUが使えるか使えないかで追加する場所が違うので注意(使える場合は`COMMANDLINE_ARGS=`に、使えない場合は`COMMANDLINE_ARGS=--use-cpu all --precision full --no-half --skip-torch-cuda-test`に追加)
 ## [FastSDCPU](https://github.com/rupeshs/fastsdcpu)(Windows/Linux/Mac/Android/Web)
 CPUだけで速く画像を生成でき、起動方法がさまざまです。おすすめはWindowsはGUI、LinuxはWebUIです。
 ### インストール・起動時の注意点
