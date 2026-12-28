@@ -1,14 +1,14 @@
 # おすすめソフト
 これらのアプリには様々な機能が備わっており、本ソフトで使用したモデルを流用できるものもあります。右上のOutline(三本線)から全体を確認できます。
-
 > [!IMPORTANT]
-> Mac版のテストは現時点ではできていないのでPull requestsなどで情報提供求む
+> Windowsは検証完了、LinuxはWSLで検証、Macは未検証、Androidは検証中
 
 # アプリあり
 ## [InvokeAI](https://invoke.ai/start-here/installation/)(Windows/Linux/Mac)
 最も使いやすく、本ソフトとのモデルの共有もしやすいです。
 ### モデル流用
-`元位置でインストール`にチェックをつけてモデルパスに入力
+1. モデルの検索欄にモデルパスを入力。
+2. `元位置でインストール`にチェックをつけてインストール。
 ## [ComfyUI](https://comfy.org/download)(Windows/Linux/Mac) 
 アプリ版ですが、ワークフローなどの知識が必要です。
 ### モデル流用
@@ -63,15 +63,17 @@ Models内のStable-Diffusionに移動またはコピー
 3. コマンドプロンプトを開き`winget install --id Git.Git -e --source winget`コマンドでgitをインストール
 4. `git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui.git`コマンドでリポジトリをクローン
 5. `webui-user.bat`の内容をメモ帳で下記に変更(remコマンドはないほうがよい)
+rem "下記はPythonインストーラでの初期パス(必要に応じて変更または削除)。"  
+rem "他のバージョンのPythonを使わないようにするために記載しています。"
 ```
 @echo off
-rem 下記はPythonインストーラでの初期パス(必要に応じて変更または削除)。
-rem 他のバージョンのPythonを使わないようにするために記載しています。
 set PYTHON="C:\Users\%username%\AppData\Local\Programs\Python\Python310\python.exe"
 
 nvidia-smi
 if not %errorlevel% == 0 (
     set "COMMANDLINE_ARGS=--use-cpu all --precision full --no-half --skip-torch-cuda-test"
+) else (
+    set COMMANDLINE_ARGS=
 )
 
 set STABLE_DIFFUSION_REPO=https://github.com/w-e-w/stablediffusion.git
@@ -110,7 +112,7 @@ yay -S python311
 python_cmd="python3.11"
 
 if command -v nvidia-smi; then
-    echo "webui-user.sh: GPU is available"
+    export COMMANDLINE_ARGS=
 else
     export COMMANDLINE_ARGS="--use-cpu all --precision full --no-half --skip-torch-cuda-test"
 fi
@@ -124,7 +126,8 @@ export TMPDIR=~/sdwebui_cache
 ```
 5. `webui.sh`(起動ファイル)を実行
 ### モデル流用
-上記COMMANDLINE_ARGSに`--models-dir [本ソフトのmodelsディレクトリのパス]`を追加(本ソフトv1.1~)
+`COMMANDLINE_ARGS`に`--models-dir '[本ソフトのmodelsディレクトリのパス]'`を追加(本ソフトv1.1~)  
+⚠️ただし上記スクリプトではNvidia GPUが使えるか使えないかで追加する場所が違うので注意(使える場合は`COMMANDLINE_ARGS=`に、使えない場合は`COMMANDLINE_ARGS=--use-cpu all --precision full --no-half --skip-torch-cuda-test`に追加)
 ## [FastSDCPU](https://github.com/rupeshs/fastsdcpu)(Windows/Linux/Mac/Android/Web)
 CPUだけで速く画像を生成でき、起動方法がさまざまです。おすすめはWindowsはGUI、LinuxはWebUIです。
 ### インストール・起動時の注意点
