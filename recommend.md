@@ -126,7 +126,15 @@ export TMPDIR=~/sdwebui_cache
 
 ```
 5. `webui.sh`(起動ファイル)を実行  
-ℹ️Macユーザーの方は公式ドキュメントをご確認ください。また、Web版は現在インストールがうまくいきません。
+### Macへのインストール
+1. Homebrewがインストールされていない場合は、https://brew.sh の手順に従ってインストールしてください。ターミナルウィンドウを開いたまま、「次の手順」の指示に従ってHomebrewをPATHに追加してください。
+2. 新しいターミナルウィンドウを開き、実行しますbrew install cmake protobuf rust python@3.10 git wget
+3. Web UI リポジトリをクローンする:git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui
+4. 使用したいStable Diffusionモデル/チェックポイントをstable-diffusion-webui/models/Stable-diffusion に配置します。もしお持ちでない場合は、[Stable Diffusion Modelsのダウンロード](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Installation-on-Apple-Silicon#downloading-stable-diffusion-models)を参照してください。
+5. cd stable-diffusion-webuiそしてウェブUIを実行する。Python仮想環境がvenvを使って作成・有効化され、残っている依存関係は自動的にダウンロード・インストールされます。./webui.sh
+6. 後で Web UI プロセスを再起動するには、もう一度実行してください。ウェブUIは自動更新されないことに注意してください。更新するには、を実行する前に実行してください。./webui.shgit pull./webui.sh
+
+ℹ️Web版は現在**インストールがうまくいきません**。
 ### モデル流用
 `COMMANDLINE_ARGS`に`--models-dir '[本ソフトのmodelsディレクトリのパス]'`を追加(本ソフトv1.1~)  
 ⚠️ただし上記webui-user.bat/shではNvidia GPUが使えるか使えないかで追加する場所が違うので注意(使える場合は`COMMANDLINE_ARGS=`に、使えない場合は`COMMANDLINE_ARGS=--use-cpu all --precision full --no-half --skip-torch-cuda-test`に追加)
@@ -176,11 +184,12 @@ export UV_CACHE_DIR=/env/cache/uv
 ℹ️2回目以降は手順7(4のスクリプト2行目も同じ)、9、11、12を順に実行してください。
 
 ### モデル流用  
-Windows/Linux/Mac  
+Windows/Linux/Mac/Web  
 1. configs\stable-diffusion-modelsにパスを入力
 2. GUI/WebUIを起動
 3. LCM-Loraを有効化/選択
 4. LCM-Loraベースモデルを変更  
+
 Android
 1. nanoをインストール`apt install -y nano`(nanoがない場合)
 2. `nano configs/stable-diffusion-models.txt`を実行してエディタを開く
