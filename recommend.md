@@ -63,9 +63,7 @@ Models内のStable-Diffusionに移動またはコピー
 2. [VC Redist](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist?view=msvc-170)がない場合はインストール
 3. コマンドプロンプトを開き`winget install --id Git.Git -e --source winget`コマンドでgitをインストール
 4. `git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui.git`コマンドでリポジトリをクローン
-5. `webui-user.bat`の内容をメモ帳で下記に変更(remコマンドはないほうがよい)
-rem "下記はPythonインストーラでの初期パス(必要に応じて変更または削除)。"  
-rem "他のバージョンのPythonを使わないようにするために記載しています。"
+5. `webui-user.bat`の内容をメモ帳で下記に変更(PYTHONの値はPythonインストーラでの初期パス。必要に応じて変更または削除。他のバージョンのPythonを使わないようにするために記載しています。)  
 ```
 @echo off
 set PYTHON="C:\Users\%username%\AppData\Local\Programs\Python\Python310\python.exe"
