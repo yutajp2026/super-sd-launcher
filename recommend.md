@@ -1,7 +1,8 @@
 # おすすめソフト
 これらのアプリには様々な機能が備わっており、本ソフトで使用したモデルを流用できるものもあります。Webで見ている方はは右上のOutline(三本線)から全体を確認できます。
 > [!IMPORTANT]
-> Macは未検証、AndroidとWebは検証中
+> LinuxはWSL上のUbuntu、Androidは[WSAWithGApps](https://github.com/yutajp2026/WSAWithGApps)で検証済み
+> Macは未検証、Webは検証中
 
 # アプリあり
 ## [InvokeAI](https://invoke.ai/start-here/installation/)(Windows/Linux/Mac)
@@ -124,7 +125,7 @@ export TMPDIR=~/sdwebui_cache
 
 ```
 5. `webui.sh`(起動ファイル)を実行  
-ℹ️Macユーザーの方は公式ドキュメントをご確認ください。
+ℹ️Macユーザーの方は公式ドキュメントをご確認ください。また、Web版は現在インストールがうまくいきません。
 ### モデル流用
 `COMMANDLINE_ARGS`に`--models-dir '[本ソフトのmodelsディレクトリのパス]'`を追加(本ソフトv1.1~)  
 ⚠️ただし上記webui-user.bat/shではNvidia GPUが使えるか使えないかで追加する場所が違うので注意(使える場合は`COMMANDLINE_ARGS=`に、使えない場合は`COMMANDLINE_ARGS=--use-cpu all --precision full --no-half --skip-torch-cuda-test`に追加)
@@ -137,7 +138,7 @@ CPUだけで速く画像を生成でき、起動方法がさまざまです。�
 - Android版はガイド通りにインストールしようとすると詰むので以下に説明します。
 ### Androidへのインストール
 1. termuxをインストール [ストアから](https://play.google.com/store/apps/details?id=com.termux) [F-droidから(**公式の推奨**)](https://f-droid.org/packages/com.termux/)
-2. termuxで以下を1行ずつ実行してPRootをインストール  
+2. termuxで以下を実行してPRootをインストール  
 ```
 pkg update
 pkg upgrade -y
@@ -145,12 +146,12 @@ termux-setup-storage
 pkg install wget git proot python-pip proot-distro -y
 ```
 3. `pip install antlr4-python3-runtime==4.9.3 --break-system-packages`でantlr4をインストール  
-4. 以下を1行ずつ実行して**Ubuntu22.04**(**バージョン重要**)をインストールしてログイン  
+4. 以下を実行して**Ubuntu22.04**(**バージョン重要**)をインストールしてログイン  
 ```
 proot-distro install ubuntu:22.04 --name ubuntu
 proot-distro login ubuntu
 ```
-5. Ubuntu上で以下を1行ずつ実行(**Pythonのバージョンも重要**)  
+5. Ubuntu上で以下を実行(**Pythonのバージョンも重要**)  
 ```
 apt update && apt upgrade -y && apt-get install curl git gcc make build-essential python3.11 python3.11-dev python3-distutils python3-pip python3.11-venv libgl1 libglib2.0-0 libsm6 libxrender1 libxext6 -y
 wget -qO- https://astral.sh/uv/install.sh | sh
@@ -162,7 +163,7 @@ wget -qO- https://astral.sh/uv/install.sh | sh
 git clone https://github.com/rupeshs/fastsdcpu
 ```
 9. `cd fastsdcpu`で移動
-10. 以下を1行ずつ実行してインストール  
+10. 以下を実行してインストール  
 ```
 chmod +x install.sh
 export UV_LINK_MODE=copy
@@ -173,7 +174,15 @@ export UV_CACHE_DIR=/env/cache/uv
 12. ブラウザで http://127.0.0.1:7860/ を開く  
 ℹ️2回目以降は手順7(4のスクリプト2行目も同じ)、9、11、12を順に実行してください。
 
-### モデル流用(Androidは不可)
+### モデル流用  
+Windows/Linux/Mac  
 1. configs\stable-diffusion-modelsにパスを入力
-2. 起動してLCM-Loraを有効化
-3. LCM-Loraベースモデルを選択
+2. GUI/WebUIを起動
+3. LCM-Loraを有効化/選択
+4. LCM-Loraベースモデルを変更  
+Android
+1. nanoをインストール`apt install -y nano`(nanoがない場合)
+2. `nano configs/stable-diffusion-models.txt`を実行してエディタを開く
+3. Web UIを起動
+4. LCM-Loraを選択
+5. LCM-Loraベースモデルを変更
