@@ -1,7 +1,7 @@
 # おすすめソフト
 これらのアプリには様々な機能が備わっており、本ソフトで使用したモデルを流用できるものもあります。Webで見ている方はは右上のOutline(三本線)から全体を確認できます。
 > [!IMPORTANT]
-> LinuxはWSL上のUbuntu、Androidは[WSAWithGApps](https://github.com/yutajp2026/WSAWithGApps)で検証済み
+> WindowsはWindows11、LinuxはWSL上のUbuntu26.04、Androidは[WSAWithGApps](https://github.com/yutajp2026/WSAWithGApps)で検証済み  
 > Macは未検証、Webは検証中
 
 # アプリあり
@@ -16,11 +16,12 @@
 ### モデル流用
 モデルフォルダーを変更(本ソフトv1.1~)
 # ワンクリックインストール
-## [SwarmUI](https://swarmui.net/)(Windows/Linux/Mac/Web)
+## [SwarmUI](https://swarmui.net/)(Windows/Linux/Mac)
 ワンクリックインストールなうえWindowsはデスクトップから起動できるので使いやすいです。
 ### インストール・起動時の注意点
 - ワンクリックインストーラは**インストールしたい場所**に置きます。
-- WindowsでGUIとして動作させたい場合は[.NET SDK 10.0](https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0)が必要です。LinuxではGUI起動できません。
+- WindowsでGUIとして動作させたい場合は[.NET SDK 10.0](https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0)が必要です。Linuxでは**GUI起動できません**。
+- Web版は現在**WebUIにアクセスできません**。
 - Linuxではインストール前にGitと特定のバージョンのPythonが必要です。下記コマンドでインストールしてください。
 ```bash
 # Debian系(Ubuntuなど)
@@ -57,7 +58,7 @@ yay -S python313
 ### モデル流用
 Models内のStable-Diffusionに移動またはコピー
 # コードのみ
-## [stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui)(Windows/Linux/Mac/Web)
+## [stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui)(Windows/Linux/Mac)
 アプリの容量が比較的小さく(本ソフトよりは大きい)、WebUIは使いやすいです。しかし公式の説明通りにインストールしようとすると必ず詰むので独自にインストール方法を説明します。
 ### Windowsへのインストール
 1. [Python3.10.6](https://www.python.org/downloads/release/python-3106/)をインストール(ほかのバージョンがある場合は環境変数にパスを追加しないことをおすすめします)
@@ -137,7 +138,7 @@ CPUだけで速く画像を生成でき、起動方法がさまざまです。�
 - LinuxはGUI起動できません。
 - Android版はガイド通りにインストールしようとすると詰むので以下に説明します。
 ### Androidへのインストール
-1. termuxをインストール [ストアから](https://play.google.com/store/apps/details?id=com.termux) [F-droidから(**公式の推奨**)](https://f-droid.org/packages/com.termux/)
+1. termuxをインストール: [ストアから](https://play.google.com/store/apps/details?id=com.termux) or [F-droidから(**公式の推奨**だがどちらもあまり変わらん)](https://f-droid.org/packages/com.termux/)
 2. termuxで以下を実行してPRootをインストール  
 ```
 pkg update
