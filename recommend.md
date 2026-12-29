@@ -1,7 +1,7 @@
 # おすすめソフト
 これらのアプリには様々な機能が備わっており、本ソフトで使用したモデルを流用できるものもあります。右上のOutline(三本線)から全体を確認できます。
 > [!IMPORTANT]
-> Windowsは検証完了、LinuxはWSLで検証、Macは未検証、Androidは検証中、Webは未検証
+> Macは未検証
 
 # アプリあり
 ## [InvokeAI](https://invoke.ai/start-here/installation/)(Windows/Linux/Mac)
@@ -18,7 +18,7 @@
 ## [SwarmUI](https://swarmui.net/)(Windows/Linux/Mac/Web)
 ワンクリックインストールなうえWindowsはデスクトップから起動できるので使いやすいです。
 ### インストール・起動時の注意点
-- ワンクリックインストーラはインストールしたい場所に置きます。
+- ワンクリックインストーラは**インストールしたい場所**に置きます。
 - WindowsでGUIとして動作させたい場合は[.NET SDK 10.0](https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0)が必要です。LinuxではGUI起動できません。
 - Linuxではインストール前にGitと特定のバージョンのPythonが必要です。下記コマンドでインストールしてください。
 ```bash
@@ -125,7 +125,8 @@ mkdir -p ~/sdwebui_cache
 export TMPDIR=~/sdwebui_cache
 
 ```
-5. `webui.sh`(起動ファイル)を実行
+5. `webui.sh`(起動ファイル)を実行  
+ℹ️Macユーザーの方は公式ドキュメントをご確認ください。
 ### モデル流用
 `COMMANDLINE_ARGS`に`--models-dir '[本ソフトのmodelsディレクトリのパス]'`を追加(本ソフトv1.1~)  
 ⚠️ただし上記webui-user.bat/shではNvidia GPUが使えるか使えないかで追加する場所が違うので注意(使える場合は`COMMANDLINE_ARGS=`に、使えない場合は`COMMANDLINE_ARGS=--use-cpu all --precision full --no-half --skip-torch-cuda-test`に追加)
@@ -135,7 +136,46 @@ CPUだけで速く画像を生成でき、起動方法がさまざまです。�
 - Pythonと[UV](https://docs.astral.sh/uv/)が必要です。
 - MCPサーバーの起動は現在できません。
 - LinuxはGUI起動できません。
-### モデル流用
+- Android版はガイド通りにインストールしようとすると詰むので以下に説明します。
+### Androidへのインストール
+1. termuxをインストール [ストアから](https://play.google.com/store/apps/details?id=com.termux) [F-droidから(**公式の推奨**)](https://f-droid.org/packages/com.termux/)
+2. termuxで以下を実行してPRootをインストール  
+```
+pkg update
+pkg upgrade -y
+termux-setup-storage
+pkg install wget git proot python-pip proot-distro -y
+```
+3. `pip install antlr4-python3-runtime==4.9.3 --break-system-packages`でantlr4をインストール  
+4. 以下を実行して**Ubuntu22.04**(**バージョン重要**)をインストールしてログイン  
+```
+proot-distro install ubuntu:22.04 --name ubuntu
+proot-distro login ubuntu
+```
+5. Ubuntu上で以下を実行(**Pythonのバージョンも重要**)  
+```
+apt update && apt upgrade -y && apt-get install curl git gcc make build-essential python3.11 python3.11-dev python3-distutils python3-pip python3.11-venv libgl1 libglib2.0-0 libsm6 libxrender1 libxext6 -y
+wget -qO- https://astral.sh/uv/install.sh | sh
+```
+6. `logout`を実行  
+7. 再度ログイン`proot-distro login ubuntu`  
+8. 以下を実行してFastSDCPUをクローン  
+```
+git clone https://github.com/rupeshs/fastsdcpu
+```
+9. `cd fastsdcpu`で移動
+10. 以下を実行してインストール  
+```
+chmod +x install.sh
+export UV_LINK_MODE=copy
+export UV_CACHE_DIR=/env/cache/uv
+./install.sh --disable-gui
+```
+11. `./start-webui.sh`で起動
+12. ブラウザでhttp://127.0.0.1:7860/を開く  
+ℹ️2回目以降は手順7(4のスクリプト2行目も同じ)、9、11、12を順に実行してください。
+
+### モデル流用(Androidは不可)
 1. configs\stable-diffusion-modelsにパスを入力
 2. 起動してLCM-Loraを有効化
 3. LCM-Loraベースモデルを選択
