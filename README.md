@@ -19,7 +19,8 @@
 ## Windows
 [**Releases**](https://github.com/yutajp2026/super-sd-launcher/releases)にインストーラを公開
 > [!CAUTION]
-> アンインストール時、モデルなどは削除されません。手動で削除してください。
+> - ダウンロード時とインストール時にセキュリティに引っ掛かります。
+> - アンインストール時、モデルなどは削除されません。手動で削除してください。
 
 ## Linux
 1. 下記のコマンドでPythonとgitをインストール
