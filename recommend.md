@@ -192,7 +192,7 @@ export UV_CACHE_DIR=/env/cache/uv
 ℹ️2回目以降は手順7(4のスクリプト2行目も同じ)、9、11、12を順に実行してください。
 
 ### 本ソフトからのモデル流用
-1. configs\stable-diffusion-modelsにパスを入力
+1. configs\stable-diffusion-models.txtにパスを入力
 2. GUI/WebUIを起動
 3. LCM-Loraを有効化/選択
 4. LCM-Loraベースモデルを変更
