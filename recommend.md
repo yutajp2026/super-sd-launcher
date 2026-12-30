@@ -1,5 +1,5 @@
 # おすすめソフト
-これらのアプリには様々な機能が備わっており、本ソフトで使用したモデルを流用できるものもあります。Webで見ている方はは右上のOutline(三本線)から全体を確認できます。
+これらのアプリには様々な機能が備わっており、本ソフトで使用したモデルを流用できるものもあります(**WindowsとLinuxのみ可能**)。Webで見ている方はは右上のOutline(三本線)から全体を確認できます。
 > [!IMPORTANT]
 > WindowsはWindows11、LinuxはWSL上のUbuntu26.04、Androidは[WSAWithGApps](https://github.com/yutajp2026/WSAWithGApps)で検証済み  
 > Macは未検証、Webは検証中
@@ -7,13 +7,13 @@
 # アプリあり
 ## [InvokeAI](https://invoke.ai/start-here/installation/)(Windows/Linux/Mac)
 最も使いやすく、本ソフトとのモデルの共有もしやすいです。
-### モデル流用
-1. モデルの検索欄に本ソフトへのmodelsディレクトリへのパスを入力
+### 本ソフトからのモデル流用
+1. モデルの検索欄に本ソフトのmodelsディレクトリへのパスを入力
 2. スキャン
 3. `Install in place`にチェックをつけてインストール
 ## [ComfyUI](https://comfy.org/download)(Windows/Linux/Mac) 
 アプリ版ですが、ワークフローなどの知識が必要です。
-### モデル流用
+### 本ソフトからのモデル流用
 モデルフォルダーを変更(本ソフトv1.1~)
 # ワンクリックインストール
 ## [SwarmUI](https://swarmui.net/)(Windows/Linux/Mac)
@@ -35,7 +35,7 @@ sudo pacman -S git
 sudo pacman -S yay
 yay -S python312
 ```
-### モデル流用
+### 本ソフトからのモデル流用
 モデルフォルダーを変更(本ソフトv1.1~)
 ## [SD.Next](https://vladmandic.github.io/sdnext-docs/)(Windows/Linux)
 Windowsのみランチャー版があります。
@@ -55,7 +55,7 @@ sudo pacman -S git
 sudo pacman -S yay
 yay -S python313
 ```
-### モデル流用
+### 本ソフトからのモデル流用
 Models内のStable-Diffusionに移動またはコピー
 # コードのみ
 ## [stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui)(Windows/Linux/Mac)
@@ -127,15 +127,23 @@ export TMPDIR=~/sdwebui_cache
 ```
 5. `webui.sh`(起動ファイル)を実行  
 ### Macへのインストール
-1. Homebrewがインストールされていない場合は、https://brew.sh の手順に従ってインストールしてください。ターミナルウィンドウを開いたまま、「次の手順」の指示に従ってHomebrewをPATHに追加してください。
-2. 新しいターミナルウィンドウを開き、実行しますbrew install cmake protobuf rust python@3.10 git wget
-3. Web UI リポジトリをクローンする:git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui
-4. 使用したいStable Diffusionモデル/チェックポイントをstable-diffusion-webui/models/Stable-diffusion に配置します。もしお持ちでない場合は、[Stable Diffusion Modelsのダウンロード](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Installation-on-Apple-Silicon#downloading-stable-diffusion-models)を参照してください。
-5. cd stable-diffusion-webuiそしてウェブUIを実行する。Python仮想環境がvenvを使って作成・有効化され、残っている依存関係は自動的にダウンロード・インストールされます。./webui.sh
-6. 後で Web UI プロセスを再起動するには、もう一度実行してください。ウェブUIは自動更新されないことに注意してください。更新するには、を実行する前に実行してください。./webui.shgit pull./webui.sh
+1. Homebrewがインストールされていない場合は、https://brew.sh/ja/ の手順に従ってインストールしてください。ターミナルウィンドウを開いたまま、「次の手順」の指示に従ってHomebrewをPATHに追加してください。
+2. 新しいターミナルウィンドウを開き、実行します`brew install cmake protobuf rust python@3.10 git wget`
+3. Web UI リポジトリをクローンする:`git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui`
+4. 使用したいStable Diffusionモデル/チェックポイントを`stable-diffusion-webui/models/Stable-diffusion` に配置します。もしお持ちでない場合は、[Stable Diffusion Modelsのダウンロード](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Installation-on-Apple-Silicon#downloading-stable-diffusion-models)を参照してください。
+5. `cd stable-diffusion-webui`
+6. `webui-user.sh`の内容を下記に変更
+```bash
+#!/bin/bash
 
-ℹ️Web版は現在**インストールがうまくいきません**。
-### モデル流用
+export STABLE_DIFFUSION_REPO=https://github.com/w-e-w/stablediffusion.git
+export CLIP_PACKAGE=git+https://github.com/openai/CLIP.git
+```
+7. そしてウェブUIを実行する`./webui.sh`。Python仮想環境がvenvを使って作成・有効化され、残っている依存関係は自動的にダウンロード・インストールされます。
+8. 後で Web UI プロセスを再起動するには、もう一度`./webui.sh`実行してください。ウェブUIは自動更新されないことに注意してください。更新するには、`./webui.sh`を実行する前に`git pull`実行してください。
+
+ℹ️Web版は現在**セットアップがうまくいきません**。
+### 本ソフトからのモデル流用
 `COMMANDLINE_ARGS`に`--models-dir '[本ソフトのmodelsディレクトリのパス]'`を追加(本ソフトv1.1~)  
 ⚠️ただし上記webui-user.bat/shではNvidia GPUが使えるか使えないかで追加する場所が違うので注意(使える場合は`COMMANDLINE_ARGS=`に、使えない場合は`COMMANDLINE_ARGS=--use-cpu all --precision full --no-half --skip-torch-cuda-test`に追加)
 ## [FastSDCPU](https://github.com/rupeshs/fastsdcpu)(Windows/Linux/Mac/Android/Web)
@@ -183,16 +191,8 @@ export UV_CACHE_DIR=/env/cache/uv
 12. ブラウザで http://127.0.0.1:7860/ を開く  
 ℹ️2回目以降は手順7(4のスクリプト2行目も同じ)、9、11、12を順に実行してください。
 
-### モデル流用  
-Windows/Linux/Mac/Web  
+### 本ソフトからのモデル流用
 1. configs\stable-diffusion-modelsにパスを入力
 2. GUI/WebUIを起動
 3. LCM-Loraを有効化/選択
-4. LCM-Loraベースモデルを変更  
-
-Android
-1. nanoをインストール`apt install -y nano`(nanoがない場合)
-2. `nano configs/stable-diffusion-models.txt`を実行してエディタを開く
-3. Web UIを起動
-4. LCM-Loraを選択
-5. LCM-Loraベースモデルを変更
+4. LCM-Loraベースモデルを変更
