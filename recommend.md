@@ -62,10 +62,10 @@ Models内のStable-Diffusionに移動またはコピー
 アプリの容量が比較的小さく(本ソフトよりは大きい)、WebUIは使いやすいです。しかし公式の説明通りにインストールしようとすると必ず詰むので独自にインストール方法を説明します。
 ### Windowsへのインストール
 1. [Python3.10.6](https://www.python.org/downloads/release/python-3106/)をインストール(ほかのバージョンがある場合は環境変数にパスを追加しないことをおすすめします)
-2. [VC Redist](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist?view=msvc-170)がない場合はインストール
+2. [VC Redist](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist?view=msvc-170)がない場合はインストール(torchが使います)
 3. コマンドプロンプトを開き`winget install --id Git.Git -e --source winget`コマンドでgitをインストール
 4. `git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui.git`コマンドでリポジトリをクローン
-5. `webui-user.bat`の内容をメモ帳で下記に変更(PYTHONの値はPythonインストーラでの初期パス。必要に応じて変更または削除。他のバージョンのPythonを使わないようにするために記載しています。)  
+5. `webui-user.bat`の内容をメモ帳で下記に変更(下記PYTHONの値はPythonインストーラでの初期パスです。他のバージョンのPythonを使わないようにするために記載しています。必要に応じて変更または削除して構いません。)  
 ```
 @echo off
 set PYTHON="C:\Users\%username%\AppData\Local\Programs\Python\Python310\python.exe"
@@ -126,12 +126,12 @@ export TMPDIR=~/sdwebui_cache
 
 ```
 5. `webui.sh`(起動ファイル)を実行  
-### Macへのインストール
+### Macへのインストール(ほとんどは公式ドキュメントの引用)
 1. Homebrewがインストールされていない場合は、https://brew.sh/ja/ の手順に従ってインストールしてください。ターミナルウィンドウを開いたまま、「次の手順」の指示に従ってHomebrewをPATHに追加してください。
 2. 新しいターミナルウィンドウを開き、実行します`brew install cmake protobuf rust python@3.10 git wget`
 3. Web UI リポジトリをクローンする:`git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui`
 4. 使用したいStable Diffusionモデル/チェックポイントを`stable-diffusion-webui/models/Stable-diffusion` に配置します。もしお持ちでない場合は、[Stable Diffusion Modelsのダウンロード](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Installation-on-Apple-Silicon#downloading-stable-diffusion-models)を参照してください。
-5. `cd stable-diffusion-webui`
+5. `cd stable-diffusion-webui`で移動
 6. `webui-user.sh`の内容を下記に変更
 ```bash
 #!/bin/bash
