@@ -1,8 +1,8 @@
 # おすすめソフト
 これらのアプリには様々な機能が備わっており、本ソフトで使用したモデルを流用できるものもあります(**WindowsとLinuxのみ可能**)。Webで見ている方はは右上のOutline(三本線)から全体を確認できます。
 > [!IMPORTANT]
-> WindowsはWindows11、LinuxはWSL上のUbuntu26.04、Androidは[WSAWithGApps](https://github.com/yutajp2026/WSAWithGApps)で検証済み  
-> Macは未検証、Webは検証中
+> WindowsとWebはWindows11、LinuxはWSL上のUbuntu26.04、Androidは[WSAWithGApps](https://github.com/yutajp2026/WSAWithGApps)で検証済み  
+> Macは未検証
 
 # アプリあり
 ## [InvokeAI](https://invoke.ai/start-here/installation/)(Windows/Linux/Mac)
