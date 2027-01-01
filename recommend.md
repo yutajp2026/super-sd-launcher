@@ -105,9 +105,9 @@ sudo apt install python3.11 python3.11-venv
 sudo pacman -S yay
 yay -S python311
 ```
-ℹ️Linuxの手順1, 2はMacの手順1, 2に代用可能(ただしPythonのバージョンに注意)
-3. `git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui.git`コマンドでリポジトリをクローン
-4. `webui-user.sh`の内容を下記に変更
+ℹ️Linuxの手順1, 2はMacの手順1, 2に代用可能(ただしPythonのバージョンに注意)  
+3. `git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui.git`コマンドでリポジトリをクローン  
+4. `webui-user.sh`の内容を下記に変更  
 ```bash
 #!/bin/bash
 
