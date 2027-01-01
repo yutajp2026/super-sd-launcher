@@ -105,6 +105,7 @@ sudo apt install python3.11 python3.11-venv
 sudo pacman -S yay
 yay -S python311
 ```
+ℹ️Linuxの手順1, 2はMacの手順1, 2に代用可能(ただしPythonのバージョンに注意)
 3. `git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui.git`コマンドでリポジトリをクローン
 4. `webui-user.sh`の内容を下記に変更
 ```bash
@@ -126,8 +127,8 @@ export TMPDIR=~/sdwebui_cache
 
 ```
 5. `webui.sh`(起動ファイル)を実行  
-### Macへのインストール(ほとんどは公式ドキュメントの引用)
-1. Homebrewがインストールされていない場合は、https://brew.sh/ja/ の手順に従ってインストールしてください。ターミナルウィンドウを開いたまま、「次の手順」の指示に従ってHomebrewをPATHに追加してください。
+### Macへのインストール
+1. Homebrewがインストールされていない場合は、https://brew.sh/ja/ の手順に従ってインストールしてください。ターミナルウィンドウを開いたまま、「Next Steps」の指示に従ってHomebrewをPATHに追加してください。
 2. 新しいターミナルウィンドウを開き、実行します`brew install cmake protobuf rust python@3.10 git wget`
 3. Web UI リポジトリをクローンする:`git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui`
 4. 使用したいStable Diffusionモデル/チェックポイントを`stable-diffusion-webui/models/Stable-diffusion` に配置します。もしお持ちでない場合は、[Stable Diffusion Modelsのダウンロード](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Installation-on-Apple-Silicon#downloading-stable-diffusion-models)を参照してください。
@@ -135,7 +136,7 @@ export TMPDIR=~/sdwebui_cache
 6. `webui-user.sh`の内容を下記に変更
 ```bash
 #!/bin/bash
-
+python_cmd="python3.10"
 export STABLE_DIFFUSION_REPO=https://github.com/w-e-w/stablediffusion.git
 export CLIP_PACKAGE=git+https://github.com/openai/CLIP.git
 ```
@@ -169,19 +170,16 @@ proot-distro install ubuntu:22.04 --name ubuntu
 proot-distro login ubuntu
 ```
 5. Ubuntu上で以下を実行(**Pythonのバージョンも重要**)  
-```
+```bash
 apt update && apt upgrade -y && apt-get install curl git gcc make build-essential python3.11 python3.11-dev python3-distutils python3-pip python3.11-venv libgl1 libglib2.0-0 libsm6 libxrender1 libxext6 -y
 wget -qO- https://astral.sh/uv/install.sh | sh
 ```
 6. `logout`を実行  
 7. 再度ログイン`proot-distro login ubuntu`  
-8. 以下を実行してFastSDCPUをクローン  
-```
-git clone https://github.com/rupeshs/fastsdcpu
-```
+8. `git clone https://github.com/rupeshs/fastsdcpu`を実行してFastSDCPUをクローン  
 9. `cd fastsdcpu`で移動
 10. 以下を実行してインストール  
-```
+```bash
 chmod +x install.sh
 export UV_LINK_MODE=copy
 export UV_CACHE_DIR=/env/cache/uv
